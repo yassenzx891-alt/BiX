@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0">
+    <title>BiX App - Pro Edition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="app-header">
+        <div class="logo">
+            <i class="fa-solid fa-bolt text-yellow"></i> <span>BiX</span>
+        </div>
+        <div class="header-actions">
+            <button id="lang-btn" class="lang-switch">عربي</button>
+            <div class="status-badge">
+                <span class="dot" id="status-dot"></span> 
+                <span id="status-text" data-i18n="online">Online</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="app-content">
+        
+        <section id="home" class="tab-pane active">
+            <div class="card main-balance-card">
+                <div class="b-left">
+                    <span class="label" data-i18n="your_bix">YOUR BIX</span>
+                    <h1 class="amount" id="balance-amount">0.00</h1>
+                    <div class="usdt-val">≈$<span id="usdt-amount">0.00</span> USDT</div>
+                </div>
+                <div class="b-right">
+                    <div class="glow-icon-box"><i class="fa-solid fa-coins"></i></div>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <button class="btn btn-yellow nav-trigger" data-target="quest"><i class="fa-solid fa-bolt"></i> <span data-i18n="earn">Earn</span></button>
+                <button class="btn btn-dark nav-trigger" data-target="account"><i class="fa-solid fa-wallet"></i> <span data-i18n="withdraw">Withdraw</span></button>
+            </div>
+
+            <div class="grid-3 stats-grid">
+                <div class="stat-box">
+                    <div class="icon"><i class="fa-regular fa-circle-check"></i></div>
+                    <span class="title" data-i18n="tasks">Tasks</span>
+                    <span class="val">0/2</span>
+                </div>
+                <div class="stat-box">
+                    <div class="icon"><i class="fa-solid fa-trophy"></i></div>
+                    <span class="title" data-i18n="rank">Rank</span>
+                    <span class="val" id="user-rank">#---</span>
+                </div>
+                <div class="stat-box">
+                    <div class="icon"><i class="fa-solid fa-user-group"></i></div>
+                    <span class="title" data-i18n="refs">Refs</span>
+                    <span class="val" id="ref-count">0</span>
+                </div>
+            </div>
+
+            <h3 class="section-title" data-i18n="avail_tasks">AVAILABLE TASKS</h3>
+            <div class="task-card">
+                <div class="t-icon yellow"><i class="fa-brands fa-telegram"></i></div>
+                <div class="t-info">
+                    <h4 data-i18n="join_ch1">Join BiX Channel</h4>
+                    <span class="reward">20 BiX</span>
+                </div>
+                <button class="btn-sm btn-light" data-i18n="start">Start</button>
+            </div>
+        </section>
+
+        <section id="quest" class="tab-pane">
+            <div class="card mini-balance">
+                <div class="mb-info">
+                    <span class="label" data-i18n="your_bix">BIX BALANCE</span>
+                    <h2 class="balance-sync" id="quest-balance" style="font-size: 2rem; font-weight: 800; color: #fff;">0.00</h2>
+                    <div class="usdt-val" style="color: #2ecc71; font-size: 0.85rem;">$0.000 USDT</div>
+                </div>
+            </div>
+
+            <div class="task-stats-bar" style="margin: 15px 0; font-size: 0.8rem; font-weight: 600;">
+                <span id="avail-count">2 available</span> • <span id="comp-count" style="color: #666;">4 completed</span>
+            </div>
+
+            <div class="quest-tabs-container">
+                <button class="q-tab active" data-filter="all" data-i18n="q_all">All</button>
+                <button class="q-tab" data-filter="tg" data-i18n="q_tg">Telegram</button>
+                <button class="q-tab" data-filter="ads" data-i18n="q_social">Ads</button>
+                <button class="q-tab" data-filter="game" data-i18n="q_games">Game</button>
+            </div>
+
+            <div class="quests-wrapper">
+                <div class="task-card premium" data-category="game">
+                    <div class="t-icon" style="background: var(--primary-yellow); color: #000;"><i class="fa-solid fa-bolt"></i></div>
+                    <div class="t-info">
+                        <h4>Get Lucky Reward</h4>
+                        <span class="reward"><i class="fa-solid fa-coins"></i> 3-10 BIX</span>
+                    </div>
+                    <button class="btn-sm btn-yellow nav-trigger" data-target="arcade">SPIN</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="arcade" class="tab-pane">
+            <div class="arcade-container">
+                <div class="wheel-header">
+                    <h2 data-i18n="lucky_wheel">Lucky Wheel</h2>
+                    <p class="subtitle">Spin and win daily rewards!</p>
+                </div>
+                <div class="wheel-wrapper">
+                    <div class="wheel-pointer"></div>
+                    <div class="wheel-outer-glow"></div>
+                    <canvas id="wheelCanvas" width="320" height="320"></canvas>
+                </div>
+                <div class="wheel-actions">
+                    <button id="spin-btn" class="btn btn-yellow shadow-glow">
+                        <i class="fa-solid fa-play"></i> <span data-i18n="spin_now">SPIN NOW</span>
+                    </button>
+                    <p class="limit-text">Next free spin in: <span id="spin-timer">Ready</span></p>
+                </div>
+            </div>
+        </section>
+
+        <section id="network" class="tab-pane">
+            <h2 class="page-title mt-20" data-i18n="referral">Referral System</h2>
+            <div class="invite-card">
+                <h3 data-i18n="invite_earn">Invite & Earn 🎁</h3>
+                <p>Get <span class="text-yellow">100 BiX</span> per friend</p>
+            </div>
+            <div class="link-card">
+                <div class="lc-title" data-i18n="your_link">YOUR REFERRAL LINK</div>
+                <div class="lc-box">
+                    <div class="link-text" id="ref-link">https://t.me/BiXbot/app?start=...</div>
+                </div>
+                <button class="btn btn-yellow mt-10" onclick="copyRef()"><i class="fa-regular fa-copy"></i> <span data-i18n="copy">COPY</span></button>
+            </div>
+
+            <div class="leaderboard-section mt-20">
+                <h3 class="section-title"><i class="fa-solid fa-crown text-yellow"></i> Global Leaderboard</h3>
+                <div id="leaderboard-list" class="leaderboard-container">
+                    <p style="text-align:center; padding:20px; color:#555;">Loading rankings...</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="account" class="tab-pane">
+            
+            <div class="acc-balance-card">
+                <span class="acc-label">YOUR BUX</span>
+                <div class="acc-main-val">
+                    <i class="fa-solid fa-circle-dollar-to-slot"></i>
+                    <span id="account-balance-big">0</span>
+                </div>
+                <div class="acc-usdt-sub">$<span id="account-usdt-big">0.000</span> USDT</div>
+            </div>
+
+            <div class="acc-profile-box">
+                <div class="acc-avatar">
+                    <i class="fa-solid fa-user-astronaut" style="font-size: 2rem; color: #fff;"></i>
+                </div>
+                <div class="acc-user-details">
+                    <div class="acc-name-row">
+                        <span id="user-name-display">Dr Scriptt</span>
+                        <span class="tg-badge">TELEGRAM</span>
+                    </div>
+                    <div class="acc-username">@modycoin</div>
+                    <div class="acc-id-copy" onclick="copyID()">
+                        <i class="fa-solid fa-fingerprint"></i> ID: <span id="user-id-val">615937875</span>
+                        <i class="fa-regular fa-copy" style="margin-left: 5px;"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="acc-action-grid">
+                <div class="action-item purple nav-trigger" data-target="quest">
+                    <i class="fa-solid fa-bolt"></i>
+                    <span>Earn BUX</span>
+                </div>
+                <div class="action-item green nav-trigger" data-target="account">
+                    <i class="fa-solid fa-money-bill-transfer"></i>
+                    <span>Withdraw</span>
+                    <small>USDT</small>
+                </div>
+                <div class="action-item orange">
+                    <i class="fa-solid fa-gift"></i>
+                    <span>Promo</span>
+                    <small>CODE</small>
+                </div>
+            </div>
+
+            <div class="acc-play-banner nav-trigger" data-target="arcade">
+                <div class="play-icon-box">
+                    <i class="fa-solid fa-gamepad"></i>
+                </div>
+                <div class="play-text">
+                    <strong>Play Games</strong>
+                    <span>EARN BUX</span>
+                </div>
+            </div>
+
+            <div class="acc-menu-list">
+                <div class="menu-item nav-trigger" data-target="network">
+                    <div class="m-left"><i class="fa-solid fa-trophy text-yellow"></i> Leaderboard</div>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </div>
+                <div class="menu-item nav-trigger" data-target="network">
+                    <div class="m-left"><i class="fa-solid fa-user-group text-blue"></i> Friends</div>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </div>
+                <div class="menu-item">
+                    <div class="m-left"><i class="fa-solid fa-wallet text-green"></i> Withdraw</div>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </div>
+                <div class="menu-item nav-trigger" data-target="quest">
+                    <div class="m-left"><i class="fa-solid fa-star text-purple"></i> Quest</div>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </div>
+                <div class="menu-item">
+                    <div class="m-left"><i class="fa-solid fa-ticket text-orange"></i> Promo Code</div>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <nav class="bottom-nav">
+        <div class="nav-item active" data-target="home"><i class="fa-solid fa-house"></i><span data-i18n="nav_home">HOME</span></div>
+        <div class="nav-item" data-target="quest"><i class="fa-solid fa-list-check"></i><span data-i18n="nav_quest">QUEST</span></div>
+        <div class="nav-item arcade-btn" data-target="arcade">
+            <div class="arcade-icon"><i class="fa-solid fa-gamepad"></i></div>
+            <span data-i18n="nav_arcade">ARCADE</span>
+        </div>
+        <div class="nav-item" data-target="network"><i class="fa-solid fa-user-group"></i><span data-i18n="nav_network">NETWORK</span></div>
+        <div class="nav-item" data-target="account"><i class="fa-regular fa-user"></i><span data-i18n="nav_account">ACCOUNT</span></div>
+    </nav>
+
+    <div id="ad-modal" class="modal-overlay">
+        <div class="modal-box">
+            <div class="loader-circle"></div>
+            <h3>Loading Advertisement</h3>
+            <p>Your reward will be ready in <span id="ad-timer">5</span>s</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
